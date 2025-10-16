@@ -1,0 +1,96 @@
+/*
+Correction : ajout de liens réseaux sociaux fonctionnels et cliquables (TikTok, Instagram, Email, Cagnotte)
+*/
+
+import React, { useMemo, useState } from 'react';
+
+const PRODUCTS = [
+  { id: 'sticker-1', name: "Sticker 'La 205 la folle'", price: 300, description: 'Autocollant 8x8 cm' },
+  { id: 'tee-1', name: 'T-shirt Raid', price: 2000, description: 'T-shirt unisexe, coton' },
+  { id: 'patch-1', name: 'Patch 205', price: 700, description: 'Patch thermocollant' },
+];
+
+export default function La205LaFolleApp() {
+  const [cart, setCart] = useState([]);
+  const [message, setMessage] = useState('');
+  const [isRecurring, setIsRecurring] = useState(false);
+  const [sponsorForm, setSponsorForm] = useState({ name: '', email: '', message: '' });
+  const [sending, setSending] = useState(false);
+  const [showSponsorInfo, setShowSponsorInfo] = useState(false);
+
+  const addToCart = (product) => {
+    setCart((prev) => {
+      const found = prev.find((p) => p.id === product.id);
+      if (found) return prev.map((p) => (p.id === product.id ? { ...p, quantity: p.quantity + 1 } : p));
+      return [...prev, { ...product, quantity: 1 }];
+    });
+  };
+
+  const totalCents = useMemo(() => cart.reduce((s, p) => s + p.price * p.quantity, 0), [cart]);
+
+  const handleCheckout = () => {
+    if (cart.length === 0) {
+      setMessage('Ton panier est vide.');
+      return;
+    }
+    alert(`Simulation de paiement — montant total: ${(totalCents / 100).toFixed(2)}€`);
+    setCart([]);
+    setMessage('Merci ! (paiement simulé)');
+  };
+
+  return (
+    <div style={{ fontFamily: 'Inter, system-ui, Arial, sans-serif', color: '#7a4100', background: 'linear-gradient(#fff7ed,#fff5e6)', minHeight: '100vh', paddingBottom: 40 }}>
+      <header style={{ textAlign: 'center', padding: 32 }}>
+        <img
+          src="https://cdn.pixabay.com/photo/2017/03/09/13/21/car-2122328_1280.png"
+          alt="Voiture cartoon 205"
+          style={{ width: 160, margin: '0 auto 20px', display: 'block' }}
+        />
+        <h1>🚗 205_Raid — Aventure & Solidarité</h1>
+        <p>🌍 Raid humanitaire au Maroc 🇲🇦</p>
+        <p>❤️ On roule pour aider, on partage chaque étape en live !</p>
+        <p>🎥 TikTok Live à chaque étape</p>
+        <p>💪 Les noms des donateurs sur notre 205</p>
+        <p>✉️ Soutiens le projet :</p>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 20, flexWrap: 'wrap' }}>
+          <a href="https://www.tiktok.com/@205__raid" target="_blank" rel="noopener noreferrer" style={{ color: '#c75c00', textDecoration: 'underline' }}>TikTok</a>
+          <a href="https://www.instagram.com/205__raid" target="_blank" rel="noopener noreferrer" style={{ color: '#c75c00', textDecoration: 'underline' }}>Instagram</a>
+          <a href="mailto:contact@205raid.com" style={{ color: '#c75c00', textDecoration: 'underline' }}>Email</a>
+          <a href="https://www.leetchi.com/c/205raid" target="_blank" rel="noopener noreferrer" style={{ color: '#c75c00', textDecoration: 'underline' }}>Cagnotte</a>
+        </div>
+      </header>
+
+      <main style={{ maxWidth: 1100, margin: '0 auto', padding: '0 16px' }}>
+        <section style={{ background: '#fff', borderRadius: 12, padding: 20, boxShadow: '0 4px 12px rgba(16,24,40,0.06)' }}>
+          <h2>Notre mission</h2>
+          <p>Apporter du soutien matériel et humain aux villages marocains, et partager chaque étape en direct.</p>
+          <img
+            src="https://cdn.pixabay.com/photo/2014/04/03/11/48/car-312788_1280.png"
+            alt="Peugeot 205 cartoon dans le désert"
+            style={{ width: '100%', borderRadius: 12, marginTop: 16 }}
+          />
+        </section>
+
+        <section style={{ marginTop: 20 }}>
+          <h3>📺 Flux en direct</h3>
+          <div style={{ background: '#fff', borderRadius: 12, padding: 20, boxShadow: '0 4px 12px rgba(16,24,40,0.06)' }}>
+            <p>Suivez notre aventure en direct sur TikTok :</p>
+            <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: 12 }}>
+              <iframe
+                src="https://www.tiktok.com/embed/live_stream/?id=205__raid"
+                title="TikTok Live"
+                frameBorder="0"
+                allowFullScreen
+                style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+              ></iframe>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer style={{ marginTop: 30, textAlign: 'center', color: '#9a6a45' }}>
+        © La 205 la folle — Raid Humanitaire au Maroc
+      </footer>
+    </div>
+  );
+}
